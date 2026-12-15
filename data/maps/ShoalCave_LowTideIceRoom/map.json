@@ -3,7 +3,6 @@
   "name": "ShoalCave_LowTideIceRoom",
   "layout": "LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
   "music": "MUS_MT_PYRE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SHOAL_CAVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -40,6 +39,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_NEVER_MELT_ICE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE"
+    },
+    {
+      "local_id": "LOCALID_SHOAL_CAVE_ARTICUNO",
+      "graphics_id": "OBJ_EVENT_GFX_ARTICUNO",
+      "x": 11,
+      "y": 19,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_OW_WILD_ENCOUNTER",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ShoalCave_LowTideIceRoom_EventScript_Articuno",
+      "flag": "FLAG_DEFEATED_ARTICUNO"
     }
   ],
   "warp_events": [
@@ -52,5 +65,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

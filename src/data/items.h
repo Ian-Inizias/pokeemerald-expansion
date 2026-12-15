@@ -2033,7 +2033,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy L"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies L"),
-        .price = 3000,
+        .price = 300,
         .holdEffectParam = EXP_10000,
         .description = COMPOUND_STRING(
             "Grants a large\n"
@@ -2053,7 +2053,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy XL"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies XL"),
-        .price = 10000,
+        .price = 1000,
         .holdEffectParam = EXP_30000,
         .description = COMPOUND_STRING(
             "Grants a very large\n"
