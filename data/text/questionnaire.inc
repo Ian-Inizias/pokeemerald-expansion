@@ -30,6 +30,28 @@ Questionnaire_Text_YouCanAccessMysteryEvent::
 	.string "Once you save your game, you can\n"
 	.string "access the MYSTERY EVENT.$"
 
+Questionnaire_Text_GiftCodeAccepted::
+	.string "Oh, hello!\n"
+	.string "You know those words?\p"
+	.string "That's a MYSTERY GIFT code!\n"
+	.string "We have something special for you.$"
+
+Questionnaire_Text_PlayerReceivedGiftMon::
+	.string "{PLAYER} received {STR_VAR_1}!$"
+
+Questionnaire_Text_GiftCodeEnjoy::
+	.string "Please take good care of it!$"
+
+Questionnaire_Text_GiftCodeNoRoom::
+	.string "Oh, but you don't have any room\n"
+	.string "for another POKéMON…\p"
+	.string "Please make some room and fill out\n"
+	.string "the questionnaire again.$"
+
+Questionnaire_Text_GiftCodeAlreadyRedeemed::
+	.string "Thank you, but you have already\n"
+	.string "received the gift for that code.$"
+
 MysteryGift_Text_TheresATicketForYou::
 	.string "Thank you for using the MYSTERY\n"
 	.string "EVENT System.\p"

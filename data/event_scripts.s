@@ -24,6 +24,7 @@
 #include "constants/decorations.h"
 #include "constants/difficulty.h"
 #include "constants/easy_chat.h"
+#include "constants/mystery_gift_codes.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
 #include "constants/fame_checker.h"

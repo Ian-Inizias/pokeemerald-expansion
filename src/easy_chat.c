@@ -16,6 +16,7 @@
 #include "international_string_util.h"
 #include "main.h"
 #include "mystery_gift.h"
+#include "mystery_gift_codes.h"
 #include "menu.h"
 #include "move.h"
 #include "overworld.h"
@@ -2923,11 +2924,27 @@ static void SetSpecialEasyChatResult(void)
         FlagSet(FLAG_SYS_CHAT_USED);
         break;
     case EASY_CHAT_TYPE_QUESTIONNAIRE:
+    {
+        s32 codeIndex = MysteryGiftCode_FindMatch(sEasyChatScreen->currentPhrase);
+
         if (DidPlayerInputMysteryGiftPhrase())
-            gSpecialVar_0x8004 = 2;
+        {
+            gSpecialVar_0x8004 = QUESTIONNAIRE_RESULT_MYSTERY_GIFT;
+        }
+        else if (codeIndex >= 0)
+        {
+            gSpecialVar_0x8005 = codeIndex;
+            if (MysteryGiftCode_IsRedeemed(codeIndex))
+                gSpecialVar_0x8004 = QUESTIONNAIRE_RESULT_GIFT_CODE_REDEEMED;
+            else
+                gSpecialVar_0x8004 = QUESTIONNAIRE_RESULT_GIFT_CODE;
+        }
         else
-            gSpecialVar_0x8004 = 0;
+        {
+            gSpecialVar_0x8004 = QUESTIONNAIRE_RESULT_NONE;
+        }
         break;
+    }
     case EASY_CHAT_TYPE_TRENDY_PHRASE:
         BufferCurrentPhraseToStringVar2();
         gSpecialVar_0x8004 = TrySetTrendyPhrase(sEasyChatScreen->currentPhrase);

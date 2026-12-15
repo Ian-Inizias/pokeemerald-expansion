@@ -7,8 +7,10 @@ EventScript_Questionnaire::
 	lock
 	faceplayer
 	specialvar VAR_0x8008, GetMartEmployeeObjectEventId
-	goto_if_eq VAR_0x8004, 1, Questionnaire_EventScript_PlayerInputMysteryEventPhrase
-	goto_if_eq VAR_0x8004, 2, Questionnaire_EventScript_PlayerInputMysteryGiftPhrase
+	goto_if_eq VAR_0x8004, QUESTIONNAIRE_RESULT_MYSTERY_EVENT, Questionnaire_EventScript_PlayerInputMysteryEventPhrase
+	goto_if_eq VAR_0x8004, QUESTIONNAIRE_RESULT_MYSTERY_GIFT, Questionnaire_EventScript_PlayerInputMysteryGiftPhrase
+	goto_if_eq VAR_0x8004, QUESTIONNAIRE_RESULT_GIFT_CODE, Questionnaire_EventScript_PlayerInputGiftCode
+	goto_if_eq VAR_0x8004, QUESTIONNAIRE_RESULT_GIFT_CODE_REDEEMED, Questionnaire_EventScript_GiftCodeAlreadyRedeemed
 	goto_if_eq VAR_RESULT, 0, Questionnaire_EventScript_Release
 	goto_if_eq VAR_RESULT, 1, Questionnaire_EventScript_ThankYou
 	end
@@ -53,5 +55,64 @@ Questionnaire_EventScript_ThankYou::
 	applymovement VAR_0x8008, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox Questionnaire_Text_ThankYou, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Gift codes, see src/mystery_gift_codes.c
+@ VAR_0x8005 holds the index of the code the player entered
+Questionnaire_EventScript_PlayerInputGiftCode::
+	applymovement VAR_0x8008, Common_Movement_FaceDown
+	waitmovement 0
+	playse SE_PIN
+	applymovement VAR_0x8008, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement VAR_0x8008, Common_Movement_Delay48
+	waitmovement 0
+	msgbox Questionnaire_Text_GiftCodeAccepted, MSGBOX_DEFAULT
+	special GiveMysteryGiftCodeMon
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Questionnaire_EventScript_GiftCodeMonParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Questionnaire_EventScript_GiftCodeMonPC
+	msgbox Questionnaire_Text_GiftCodeNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Questionnaire_EventScript_GiftCodeMonParty::
+	call Questionnaire_EventScript_GiftCodeFanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Questionnaire_EventScript_GiftCodeDone
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Questionnaire_EventScript_GiftCodeDone
+	end
+
+Questionnaire_EventScript_GiftCodeMonPC::
+	call Questionnaire_EventScript_GiftCodeFanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Questionnaire_EventScript_GiftCodeSendToPC
+	call Common_EventScript_NameReceivedBoxMon
+	goto Questionnaire_EventScript_GiftCodeSendToPC
+	end
+
+Questionnaire_EventScript_GiftCodeSendToPC::
+	call Common_EventScript_TransferredToPC
+	goto Questionnaire_EventScript_GiftCodeDone
+	end
+
+Questionnaire_EventScript_GiftCodeFanfare::
+	playfanfare MUS_OBTAIN_ITEM
+	message Questionnaire_Text_PlayerReceivedGiftMon
+	waitmessage
+	waitfanfare
+	return
+
+Questionnaire_EventScript_GiftCodeDone::
+	msgbox Questionnaire_Text_GiftCodeEnjoy, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Questionnaire_EventScript_GiftCodeAlreadyRedeemed::
+	applymovement VAR_0x8008, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox Questionnaire_Text_GiftCodeAlreadyRedeemed, MSGBOX_DEFAULT
 	releaseall
 	end

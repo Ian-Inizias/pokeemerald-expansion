@@ -1,3 +1,31 @@
 MeteorFalls_B1F_2R_MapScripts::
 	.byte 0
 
+MeteorFalls_B1F_2R_EventScript_Regidrago::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_REGIDRAGO, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_REGIDRAGO, 50
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MeteorFalls_B1F_2R_EventScript_DefeatedRegidrago
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MeteorFalls_B1F_2R_EventScript_EventScript_RanFromRegidrago
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MeteorFalls_B1F_2R_EventScript_EventScript_RanFromRegidrago
+	setflag FLAG_DEFEATED_REGIDRAGO
+	release
+	end
+
+MeteorFalls_B1F_2R_EventScript_DefeatedRegidrago::
+	setflag FLAG_DEFEATED_REGIDRAGO
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+MeteorFalls_B1F_2R_EventScript_EventScript_RanFromRegidrago::
+	setvar VAR_0x8004, SPECIES_REGIDRAGO
+	goto Common_EventScript_LegendaryFlewAway
+	end
