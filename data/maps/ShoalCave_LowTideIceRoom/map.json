@@ -42,7 +42,7 @@
     },
     {
       "local_id": "LOCALID_SHOAL_CAVE_ARTICUNO",
-      "graphics_id": "OBJ_EVENT_GFX_ARTICUNO",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ARTICUNO)",
       "x": 11,
       "y": 19,
       "elevation": 0,

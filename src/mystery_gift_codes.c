@@ -42,7 +42,7 @@ static const struct MysteryGiftCode sMysteryGiftCodes[] =
         {
             GIFT_MON_DEFAULTS,
             .species = SPECIES_SCYTHER,
-            .level = 25,
+            .level = 5,
             .heldItem = ITEM_METAL_COAT,
             .isShiny = TRUE,
             .doNotUseDefaultShinyness = TRUE,
