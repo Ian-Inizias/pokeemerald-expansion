@@ -217,3 +217,95 @@ LilycoveCity_DepartmentStoreRooftop_Text_NotEnoughMoney:
 
 LilycoveCity_DepartmentStoreRooftop_Text_DecidedAgainstBuyingDrink:
 	.string "Decided against buying a drink.$"
+
+@ Gives the Mega Ring on first talk, then the Mega Stone for the lead party Pokémon each time
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiver::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_MEGA_RING, LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverCheckLead
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverIntro, MSGBOX_DEFAULT
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverAlreadyHasRing
+	giveitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverExplainRing, MSGBOX_DEFAULT
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverAlreadyHasRing::
+	setflag FLAG_RECEIVED_MEGA_RING
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverCheckLead::
+	special GetMegaStoneForLeadMon
+	goto_if_eq VAR_RESULT, MEGA_STONE_GIVER_FOUND, LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverGiveStone
+	goto_if_eq VAR_RESULT, MEGA_STONE_GIVER_HAS_ALL, LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverHasAll
+	goto_if_eq VAR_RESULT, MEGA_STONE_GIVER_NO_STONE_NEEDED, LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverNoStoneNeeded
+	goto_if_eq VAR_RESULT, MEGA_STONE_GIVER_CANT_MEGA, LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverCantMega
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverNoMon, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverGiveStone::
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverFoundStone, MSGBOX_DEFAULT
+	giveitem VAR_0x8006
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverExplainStone, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverHasAll::
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverHasAll, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverNoStoneNeeded::
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverNoStoneNeeded, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStoreRooftop_EventScript_MegaStoneGiverCantMega::
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverCantMega, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverIntro:
+	.string "Have you heard of MEGA EVOLUTION?\p"
+	.string "When a POKéMON holding a MEGA STONE\n"
+	.string "bonds with its TRAINER, it can reach\l"
+	.string "a whole new level of power!\p"
+	.string "You look like a promising TRAINER.\n"
+	.string "Take this!$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverExplainRing:
+	.string "With that MEGA RING, your POKéMON\n"
+	.string "can MEGA EVOLVE once per battle.$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverFoundStone:
+	.string "Oh! Your {STR_VAR_1} has the potential\n"
+	.string "to MEGA EVOLVE.\p"
+	.string "Here, it will need this.$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverExplainStone:
+	.string "Have your POKéMON hold it, and it\n"
+	.string "will be able to MEGA EVOLVE in battle.\p"
+	.string "Come show me your other POKéMON\n"
+	.string "anytime!$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverHasAll:
+	.string "Your {STR_VAR_1} already has what it\n"
+	.string "needs to MEGA EVOLVE.\p"
+	.string "Put another POKéMON at the front of\n"
+	.string "your party and come back!$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverNoStoneNeeded:
+	.string "Your {STR_VAR_1}…\n"
+	.string "It doesn't need a MEGA STONE at all!\p"
+	.string "Its bond and a special move are\n"
+	.string "all it takes to MEGA EVOLVE.$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverCantMega:
+	.string "Hmm… Your {STR_VAR_1} doesn't seem\n"
+	.string "able to MEGA EVOLVE.\p"
+	.string "Put another POKéMON at the front of\n"
+	.string "your party and come back!$"
+
+LilycoveCity_DepartmentStoreRooftop_Text_MegaGiverNoMon:
+	.string "Put the POKéMON you want to MEGA\n"
+	.string "EVOLVE at the front of your party\l"
+	.string "and come talk to me!$"

@@ -19,10 +19,10 @@ FortreeCity_Mart_Pokemart:
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
 	.2byte ITEM_REVIVE
-	.2byte ITEM_SUPER_REPEL
-	.2byte ITEM_WOOD_MAIL
+	.2byte ITEM_SYRUPY_APPLE
+	.2byte ITEM_SWEET_APPLE
+	.2byte ITEM_TART_APPLE
 	pokemartlistend
 
 FortreeCity_Mart_EventScript_Woman::

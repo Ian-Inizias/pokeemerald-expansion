@@ -5872,11 +5872,11 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move
 
-Taillow @ Oran Berry
+Dartrix @ Oran Berry
 Level: 16
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
-Zigzagoon @ Oran Berry
+Zigzagoon-Galar @ Oran Berry
 Level: 16
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
@@ -6011,8 +6011,8 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Roselia @ Oran Berry
-Level: 17
+Exeggutor-Alola @ Oran Berry
+Level: 20
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_VANESSA ===
@@ -6224,13 +6224,15 @@ Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Meditite
+Sneasel-Hisui
 Level: 18
+Ability: Pickpocket
+EVs: 180 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- High Jump Kick
-- Meditate
-- Confusion
-- Detect
+- Close Combat
+- Poison Jab
+- Fake Out
+- X-Scissor
 
 === TRAINER_SHELBY_1 ===
 Name: SHELBY
@@ -11552,16 +11554,18 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Marill
-Level: 15
+Azumarill @ Leftovers
+Level: 18
+Ability: Huge Power
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Shroomish
-Level: 15
+Shroomish @ Toxic Orb
+Level: 18
+Ability: Poison Heal
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Numel
-Level: 15
+Braixen
+Level: 19
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_HALEY_2 ===
@@ -15411,6 +15415,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Party Size: 6
 
 Politoed @ Damp Rock
 Tags: Weather Setter
@@ -15581,7 +15586,7 @@ Tags: Ace
 Level: 58
 Ability: Protean
 Nature: Modest
-EVs: 252 SpA
+EVs: 252 SpA / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Shuriken
 - Dark Pulse
@@ -15591,7 +15596,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Gyarados @ Gyaradosite
 Tags: Ace
 Level: 58
-EVs: 252 Atk
+EVs: 252 Atk / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Waterfall
 - Crunch

@@ -50,16 +50,16 @@ LilycoveCity_DepartmentStore_2F_EventScript_ClerkRight::
 
 	.align 2
 LilycoveCity_DepartmentStore_2F_Pokemart2:
-	.2byte ITEM_GENGARITE
-	.2byte ITEM_GARDEVOIRITE
-	.2byte ITEM_AMPHAROSITE
-	.2byte ITEM_MEDICHAMITE
-	.2byte ITEM_HOUNDOOMINITE
-	.2byte ITEM_AGGRONITE
-	.2byte ITEM_BANETTITE
-	.2byte ITEM_TYRANITARITE
-	.2byte ITEM_SCIZORITE
-	.2byte ITEM_PINSIRITE
+	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_KINGS_ROCK
+	.2byte ITEM_UPGRADE
+	.2byte ITEM_PROTECTOR
+	.2byte ITEM_ELECTIRIZER
+	.2byte ITEM_MAGMARIZER
+	.2byte ITEM_REAPER_CLOTH
+	.2byte ITEM_RAZOR_FANG
+	.2byte ITEM_RAZOR_CLAW
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly:
